@@ -1,0 +1,43 @@
+name: PC Virtual
+on:
+  workflow_dispatch:
+
+jobs:
+  virtual-pc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Atualizar sistema
+        run: sudo apt update
+
+      - name: Instalar ferramentas
+        run: |
+          sudo apt install -y xfce4
+          sudo apt install -y xrdp
+          sudo apt install -y dbus-x11
+          sudo apt install -y curl
+          sudo apt install -y wget
+
+      - name: Configurar desktop
+        run: |
+          sudo service xrdp start
+          sudo service dbus start
+          echo "PC Virtual configurado"
+
+      - name: Criar usuário
+        run: |
+          sudo useradd -m jogador
+          sudo usermod -s /bin/bash jogador
+          sudo passwd jogador
+
+      - name: Informações
+        run: |
+          echo "Ambiente Linux preparado"
+          uname -a
+          free -h
+          df -h
+
+      - name: Finalizar
+        run: |
+          echo "PC Virtual pronto"
+          echo "Usuário: jogador"
+          echo "Configure uma senha segura"
